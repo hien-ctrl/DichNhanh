@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "version": "1.0.0",
+  "name": "Dịch Nhanh • Bôi đen để dịch",
+  "description": "Tự động dịch văn bản khi bôi đen trên trang web. Đổi ngôn ngữ, nghe cách đọc và sao chép ngay cạnh vùng chọn.",
+  "icons": {
+    "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Dịch Nhanh",
+    "default_icon": {"16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png"}
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["https://translate.googleapis.com/*"],
+  "background": {"service_worker": "worker.js"},
+  "content_scripts": [{
+    "matches": ["https://*/*", "http://*/*"],
+    "js": ["shared.js", "local.js", "card.js", "selection.js"],
+    "run_at": "document_idle",
+    "all_frames": true
+  }]
+}

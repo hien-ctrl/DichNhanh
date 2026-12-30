@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="popup.css">
+  <title>Dịch Nhanh</title>
+  <script defer src="shared.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <img src="icons/48.png" width="38" height="38" alt="">
+    <div><h1>Dịch Nhanh</h1><div id="state" role="status">Đang tải…</div></div>
+    <label class="toggle" title="Bật hoặc tắt dịch khi bôi đen">
+      <input id="enabled" type="checkbox" role="switch" aria-label="Tự động dịch khi bôi đen" disabled>
+      <span></span>
+    </label>
+  </header>
+  <main>
+    <section>
+      <div class="pair">
+        <label for="source">Dịch từ</label>
+        <label for="target">Dịch sang</label>
+        <select id="source" aria-label="Dịch từ"></select>
+        <button id="swap" type="button" title="Đảo chiều dịch" aria-label="Đảo chiều dịch">
+          <svg viewBox="0 0 24 24"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg>
+        </button>
+        <select id="target" aria-label="Dịch sang"></select>
+      </div>
+    </section>
+    <section>
+      <h2>Cách dịch</h2>
+      <div id="engines" role="group" aria-label="Cách dịch">
+        <button data-engine="local" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M5 4h14v12H5zM2 20h20"/></svg>Trên máy
+        </button>
+        <button data-engine="google" type="button" aria-pressed="false" aria-describedby="privacy">
+          <svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 0 1-1-10 6 6 0 0 1 11.7 1A4.5 4.5 0 0 1 18 18z"/></svg>Google Dịch
+        </button>
+      </div>
+      <p id="privacy"></p>
+      <div id="ask" hidden>
+        <p>Bật Google Dịch sẽ gửi các đoạn bạn bôi đen sau này đến Google để dịch trên mọi trang được bật.</p>
+        <div><button id="cancel" type="button">Hủy</button><button id="agree" type="button">Đồng ý và bật</button></div>
+      </div>
+    </section>
+    <label id="siteRow" hidden>
+      <div><strong>Dịch trên trang này</strong><div id="hostname"></div></div>
+      <span class="toggle small">
+        <input id="site" type="checkbox" role="switch" aria-label="Dịch trên trang này">
+        <span></span>
+      </span>
+    </label>
+    <p id="notice" role="alert" hidden></p>
+  </main>
+  <footer>
+    <svg viewBox="0 0 24 24"><path d="M5 3l15 10-7 1-4 7z"/></svg>
+    <div>Bôi đen để dịch. Giữ <kbd>Alt</kbd> khi chọn để bỏ qua. Nhấn <kbd>Esc</kbd> để đóng bản dịch.</div>
+  </footer>
+</body>
+</html>

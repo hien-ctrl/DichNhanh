@@ -1,0 +1,57 @@
+DỊCH NHANH  •  1.0.0
+Bôi đen văn bản để xem bản dịch ngay bên cạnh.
+
+CÀI TRÊN MÁY TÍNH
+
+1. Giải nén tệp ZIP vào một thư mục riêng và giữ thư mục này trên máy.
+2. Dùng Chrome để mở chrome://extensions hoặc Edge để mở edge://extensions.
+3. Bật Chế độ dành cho nhà phát triển (Developer mode).
+4. Chọn Tải tiện ích đã giải nén (Load unpacked), rồi chọn thư mục chứa
+   manifest.json. Chọn thư mục, không chọn tệp ZIP.
+5. Tải lại các trang đã mở bằng Ctrl+R. Để dễ đổi ngôn ngữ, mở menu
+   Tiện ích trên thanh công cụ và ghim Dịch Nhanh.
+
+DỊCH THỬ
+
+• Mở một bài viết tiếng Anh trên trang HTTPS, chẳng hạn
+  https://en.wikipedia.org/wiki/Tree
+  Kéo chuột bôi đen một câu hoặc nhấp đúp một từ. Thả chuột để dịch.
+• Mặc định, tiện ích tự nhận diện ngôn ngữ và dịch sang tiếng Việt.
+  Trình duyệt có thể tải gói ngôn ngữ ở lần dịch đầu tiên.
+• Đổi ngôn ngữ ở đầu khung dịch để dịch lại riêng đoạn đó. Muốn dùng lâu dài,
+  bấm biểu tượng Dịch Nhanh rồi chọn “Dịch từ” và “Dịch sang”. Ví dụ, đặt
+  Tiếng Việt → Tiếng Anh khi cần dịch một câu tiếng Việt.
+• Nếu chọn một từ ngắn và tiện ích nhận diện sai, hãy chỉ định ngôn ngữ gốc.
+• Bấm Sao chép để lấy bản dịch hoặc Nghe để nghe bản gốc. Máy cần có giọng
+  đọc cục bộ phù hợp. Nếu trang hạn chế sao chép, chọn bản dịch rồi nhấn Ctrl+C.
+• Nhấn Esc hoặc bấm ra ngoài để đóng. Giữ Alt trong khi bôi đen để bỏ qua.
+  Dùng công tắc chính để tạm dừng hoặc tắt “Dịch trên trang này” cho một tên miền.
+
+CÁCH DỊCH VÀ QUYỀN RIÊNG TƯ
+
+• Trên máy (mặc định) sử dụng bộ dịch của trình duyệt. Văn bản được xử lý
+  trên thiết bị. Khả năng dịch phụ thuộc vào trình duyệt, trang web và gói
+  ngôn ngữ. Nếu việc tải gói bị gián đoạn, hãy kiểm tra mạng và bấm Thử lại.
+• Google Dịch là lựa chọn trực tuyến. Bạn có thể bật ở khung dịch hoặc
+  trong cài đặt. Khi bật ở khung dịch, đoạn đang chọn cũng được gửi để dịch.
+  Sau khi bật, văn bản bôi đen trên các trang được phép cùng mã ngôn ngữ
+  được gửi đến translate.googleapis.com qua HTTPS. Google có thể nhận địa chỉ
+  IP của bạn. Tránh chọn nội dung nhạy cảm khi dùng chế độ này. Để tắt,
+  mở tiện ích và chọn Trên máy. Tiện ích không tự chuyển sang Google khi lỗi.
+• Chế độ Google Dịch dùng giao diện không chính thức, không yêu cầu nhập
+  khóa API. Dịch vụ có thể thay đổi, giới hạn hoặc từ chối yêu cầu.
+• Tiện ích dùng quyền truy cập trang HTTP/HTTPS để nhận vùng chọn và hiện
+  khung dịch. Tiện ích lưu cài đặt và tên miền bạn tắt trên máy. Không lưu
+  lịch sử dịch, không thu thập thống kê và không đọc bộ nhớ tạm.
+
+KHI KHÔNG THẤY KHUNG DỊCH
+
+• Kiểm tra công tắc chính, công tắc theo trang và quyền truy cập trang
+  của tiện ích. Tải lại trang sau khi cài hoặc cập nhật.
+• Hãy chọn văn bản thường có chữ cái, tối đa 4.000 ký tự. Tiện ích chủ động
+  bỏ qua ô nhập liệu, mật khẩu và vùng soạn thảo để tránh dịch nhầm.
+• Các trang nội bộ trình duyệt, cửa hàng tiện ích, ảnh, tệp trên máy
+  và trình đọc PDF tích hợp có thể không cho phép chạy tiện ích.
+• Nếu trình duyệt không có bộ dịch trên máy, chọn Bật Google Dịch trong
+  khung báo lỗi hoặc mở biểu tượng tiện ích → Google Dịch → Đồng ý và bật.
+  Khi Google giới hạn lượt dịch, thử lại sau hoặc dùng Trên máy.
