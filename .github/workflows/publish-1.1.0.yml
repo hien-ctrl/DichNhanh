@@ -1,0 +1,65 @@
+name: Publish DichNhanh 1.1.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-1.1.0.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'hien-ctrl/DichNhanh' && github.event.before == '2da3e10e5d41fceb59ca5f02d622694ada4f4de5'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      REV: 2da3e10e5d41fceb59ca5f02d622694ada4f4de5
+    steps:
+      - name: Package verified extension files from the merged version
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q snapshot
+          git -C snapshot fetch -q --depth=1 https://github.com/hien-ctrl/DichNhanh.git "$REV"
+          git -C snapshot checkout -q --detach "$REV"
+          test "$(git -C snapshot rev-parse HEAD)" = "$REV"
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, hashlib, zipfile
+          root = Path("snapshot")
+          files = sorted(f for f in root.rglob("*") if f.is_file()
+                         and f.relative_to(root).parts[0] not in {".git", ".gitignore", "README.md"})
+          assert len(files) == 235
+          assert json.loads((root / "manifest.json").read_text())["version"] == "1.1.0"
+          digest = hashlib.sha256()
+          with zipfile.ZipFile("DichNhanh-1.1.0.zip", "w", zipfile.ZIP_DEFLATED, compresslevel=7) as archive:
+              for file in files:
+                  name = file.relative_to(root).as_posix()
+                  data = file.read_bytes()
+                  digest.update(name.encode() + b"\0" + hashlib.sha256(data).digest())
+                  archive.writestr(zipfile.ZipInfo(name, (2026, 12, 31, 0, 0, 0)), data,
+                                   compress_type=zipfile.ZIP_DEFLATED, compresslevel=7)
+          assert digest.hexdigest() == "b54f31af4e5310c01da5ecd717471e425a940fd20d6c9ad66c81879e629a9067"
+          with zipfile.ZipFile("DichNhanh-1.1.0.zip") as archive:
+              assert archive.testzip() is None
+          PY
+          cat >notes.md <<'NOTES'
+          Dịch Nhanh 1.1.0 cho Chrome và Edge bổ sung trình đọc PDF song ngữ. Bôi đen để dịch từng câu, chọn khoảng trang hoặc dịch cả tài liệu.
+          
+          - Nhận dạng chữ trên bản scan tiếng Anh và tiếng Việt ngay trên máy. Có thể sửa chữ trước khi dịch.
+          - Xuất bản dịch hoặc văn bản song ngữ dưới dạng TXT và PDF qua hộp thoại in. Bản xuất không giữ nguyên hình ảnh và bố cục gốc.
+          - Tự đảo chiều Anh ↔ Việt, ghim khung dịch, chỉnh cỡ chữ, tốc độ đọc và độ trễ.
+          
+          **Cài đặt** · Tải `DichNhanh-1.1.0.zip` ở bên dưới và giải nén. Tắt bản cũ nếu đã cài, bật chế độ nhà phát triển trong trang tiện ích rồi nạp thư mục chứa `manifest.json`. Nhấn **Alt + Shift + P** và chọn **Thử với tài liệu mẫu** để đọc thử PDF.
+          
+          **Quyền riêng tư** · Mỗi PDF bắt đầu ở chế độ dịch trên máy. Nếu bạn bật Google Dịch, phần chữ yêu cầu dịch sẽ được gửi đến Google. Khả năng dịch trên máy phụ thuộc trình duyệt và cặp ngôn ngữ.
+          
+          [Hướng dẫn và phím tắt](https://github.com/hien-ctrl/DichNhanh#readme)
+          NOTES
+      - name: Create the versioned release with its validated ZIP
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create v1.1.0 DichNhanh-1.1.0.zip \
+            --repo hien-ctrl/DichNhanh --target "$REV" \
+            --title 'Dịch Nhanh 1.1.0 · Dịch web và PDF, nhận dạng bản scan Anh – Việt' --notes-file notes.md --latest
