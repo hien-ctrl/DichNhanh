@@ -1,0 +1,12 @@
+Third-party software included locally for the PDF reader
+
+PDF.js 6.5.438, by Mozilla and the PDF.js contributors, https://github.com/mozilla/pdf.js
+Apache License 2.0, see pdf/LICENSE and included resource licenses.
+Text layer layout in reader.css adapted from the PDF.js viewer under the same license.
+
+Tesseract.js 6.0.1 and tesseract.js-core 6.1.2, by the Tesseract.js authors.
+https://github.com/naptha/tesseract.js
+Apache License 2.0, see ocr/LICENSE.md, ocr/LICENSE and bundled notices.
+English and Vietnamese trained data from the Tesseract project, via
+@tesseract.js-data/eng and @tesseract.js-data/vie (4.0.0_best_int).
+https://github.com/tesseract-ocr/tessdata_best (Apache License 2.0).

@@ -1,57 +1,88 @@
-DỊCH NHANH  •  1.0.0
-Bôi đen văn bản để xem bản dịch ngay bên cạnh.
+DỊCH NHANH 1.1.0  |  WEB & PDF
+Chrome và Microsoft Edge trên máy tính
 
-CÀI TRÊN MÁY TÍNH
+CÀI HOẶC NÂNG CẤP
+1. Giải nén ZIP vào thư mục riêng và giữ thư mục này trên máy.
+2. Nếu đang dùng Dịch Nhanh 1.0, tắt bản cũ để tránh hiện hai khung dịch.
+3. Mở chrome://extensions hoặc edge://extensions, bật Chế độ dành cho
+   nhà phát triển, chọn Load unpacked (Tải tiện ích đã giải nén).
+4. Chọn thư mục chứa manifest.json. Ghim Dịch Nhanh lên thanh công cụ.
+5. Tải lại các trang web đã mở. Cài từ thư mục mới sẽ có cài đặt riêng.
 
-1. Giải nén tệp ZIP vào một thư mục riêng và giữ thư mục này trên máy.
-2. Dùng Chrome để mở chrome://extensions hoặc Edge để mở edge://extensions.
-3. Bật Chế độ dành cho nhà phát triển (Developer mode).
-4. Chọn Tải tiện ích đã giải nén (Load unpacked), rồi chọn thư mục chứa
-   manifest.json. Chọn thư mục, không chọn tệp ZIP.
-5. Tải lại các trang đã mở bằng Ctrl+R. Để dễ đổi ngôn ngữ, mở menu
-   Tiện ích trên thanh công cụ và ghim Dịch Nhanh.
+THỬ TRONG MỘT PHÚT
+• Bấm biểu tượng tiện ích → Mở và dịch PDF → Thử với tài liệu mẫu.
+• Trang 1 có bài tiếng Anh về robot dò line. Bôi đen một câu để xem
+  bản dịch ở cột phải. Bấm Dịch trang này để đọc toàn bài.
+• Trang 2 có bài tiếng Việt. Tự đảo chiều Anh ↔ Việt sẽ dịch sang tiếng Anh
+  khi chọn Tự nhận diện và đích là tiếng Việt.
+• Trang 3 là ảnh. Bấm Quét chữ, chờ xử lý xong rồi bôi đen trên trang.
+  Nếu có chữ sai, mở Văn bản gốc, sửa lại rồi bấm Dịch văn bản trang.
 
-DỊCH THỬ
+ĐỌC VÀ DỊCH PDF
+• Chọn tệp hoặc thả PDF vào tab đọc. Trình đọc tích hợp của Chrome/Edge
+  không hiện khung dịch này. Nếu tab hiện tại là một địa chỉ HTTPS kết thúc
+  bằng .pdf, tiện ích có thể hiện thêm nút Mở PDF từ tab hiện tại.
+  Nếu tài liệu cần đăng nhập, chuyển hướng hoặc không tải được, tải PDF
+  bằng trình duyệt trước rồi mở tệp trên máy trong Dịch Nhanh.
+• Nếu tệp có mật khẩu, nhập mật khẩu mở tệp mà bạn có quyền sử dụng.
+• Di chuyển bằng nút ‹ và ›, nhập số trang rồi nhấn Enter hoặc dùng Page Up,
+  Page Down. Bấm − hoặc + để đổi độ phóng đại. Bấm số phần trăm để vừa rộng.
+  Nếu ảnh nằm ngang, xoay cho đúng chiều rồi quét lại.
+• Bôi đen chữ để dịch ngay. Khi muốn dịch lại theo chiều cố định, chọn rõ
+  ngôn ngữ nguồn và đích. Nhấn A− hoặc A+ để đổi cỡ chữ bản dịch.
+• Chọn Nhiều trang để nhập khoảng trang hoặc chọn tất cả. Có thể bỏ qua
+  trang ảnh để xử lý nhanh hơn. Dịch từng trang sẽ dùng ít bộ nhớ hơn khi
+  xử lý PDF lớn. Dừng hay chuyển trang sẽ ngắt tác vụ đang chạy. Khi có lỗi,
+  bạn có thể xuất phần đã hoàn thành và chạy tiếp từ trang chưa dịch.
+• Bấm Xuất bản dịch để tải TXT hoặc chọn In / Lưu PDF rồi chọn Lưu dưới dạng
+  PDF trong hộp thoại in. Bỏ dấu chọn Gồm cả văn bản gốc để chỉ xuất bản dịch.
+  Bản xuất gồm văn bản từng trang đã dịch và đoạn đang xem nếu có. Bản xuất
+  không tái tạo hình, bảng biểu hay bố cục gốc. Đóng tab, tải lại hoặc mở
+  tệp mới sẽ xóa kết quả trong tab. Hãy xuất trước khi đóng.
+• Quét chữ dùng OCR cục bộ cho tiếng Anh và tiếng Việt. Chọn đích danh
+  ngôn ngữ gốc để ưu tiên riêng ngôn ngữ đó khi quét. Nếu tệp có một ít
+  chữ kèm ảnh, hãy bấm Quét chữ để đọc lại cả trang. Chất lượng OCR phụ
+  thuộc độ nét, chiều xoay và kiểu chữ. Hãy kiểm tra lại dấu, số, công thức,
+  tên riêng và thứ tự đọc trong trang nhiều cột. Độ tin cậy do OCR ước tính
+  không phải tỷ lệ chính xác của bản dịch.
 
-• Mở một bài viết tiếng Anh trên trang HTTPS, chẳng hạn
-  https://en.wikipedia.org/wiki/Tree
-  Kéo chuột bôi đen một câu hoặc nhấp đúp một từ. Thả chuột để dịch.
-• Mặc định, tiện ích tự nhận diện ngôn ngữ và dịch sang tiếng Việt.
-  Trình duyệt có thể tải gói ngôn ngữ ở lần dịch đầu tiên.
-• Đổi ngôn ngữ ở đầu khung dịch để dịch lại riêng đoạn đó. Muốn dùng lâu dài,
-  bấm biểu tượng Dịch Nhanh rồi chọn “Dịch từ” và “Dịch sang”. Ví dụ, đặt
-  Tiếng Việt → Tiếng Anh khi cần dịch một câu tiếng Việt.
-• Nếu chọn một từ ngắn và tiện ích nhận diện sai, hãy chỉ định ngôn ngữ gốc.
-• Bấm Sao chép để lấy bản dịch hoặc Nghe để nghe bản gốc. Máy cần có giọng
-  đọc cục bộ phù hợp. Nếu trang hạn chế sao chép, chọn bản dịch rồi nhấn Ctrl+C.
-• Nhấn Esc hoặc bấm ra ngoài để đóng. Giữ Alt trong khi bôi đen để bỏ qua.
-  Dùng công tắc chính để tạm dừng hoặc tắt “Dịch trên trang này” cho một tên miền.
+DỊCH TRÊN WEB
+• Bôi đen hoặc nhấp đúp một từ. Kéo dấu ⠿ để di chuyển và ghim kết quả.
+  Bấm ghim để giữ khung khi cuộn, Esc để đóng. Chọn đoạn mới để thay kết quả.
+• Chọn Nghe để phát bản gốc bằng giọng cục bộ nếu máy có cài giọng phù hợp.
+  Bấm Sao chép để lấy bản dịch. Có thể chọn chữ trong bản dịch rồi nhấn Ctrl+C.
+• Trong Tùy chỉnh và phím tắt, chọn dịch tự động hoặc chỉ dịch khi nhấn phím.
+  Bạn cũng có thể đổi cỡ chữ, độ trễ, tốc độ đọc và tắt dịch theo tên miền.
+• Bỏ qua vùng soạn thảo và mật khẩu. Các trang hệ thống, cửa hàng tiện ích,
+  ảnh và tệp nội bộ không cho phép bôi đen trực tiếp bằng tiện ích web.
+  Giới hạn mỗi lần chọn trên web là 4.000 ký tự. Trình đọc PDF tự chia đoạn dài.
 
-CÁCH DỊCH VÀ QUYỀN RIÊNG TƯ
+PHÍM TẮT MẶC ĐỊNH
+Alt + Shift + P     Mở trình đọc PDF
+Alt + Shift + D     Bật hoặc tắt dịch web
+Alt + Shift + X     Dịch vùng chọn trên web khi tiện ích đang bật
+Giữ Alt khi chọn    Bỏ qua một lần
+Esc                 Đóng khung web hoặc dừng tác vụ PDF
+Nếu tổ hợp đã được dùng, gán phím khác tại chrome://extensions/shortcuts
+hoặc edge://extensions/shortcuts. Kiểm tra lại phím đã nhận trong tiện ích.
 
-• Trên máy (mặc định) sử dụng bộ dịch của trình duyệt. Văn bản được xử lý
-  trên thiết bị. Khả năng dịch phụ thuộc vào trình duyệt, trang web và gói
-  ngôn ngữ. Nếu việc tải gói bị gián đoạn, hãy kiểm tra mạng và bấm Thử lại.
-• Google Dịch là lựa chọn trực tuyến. Bạn có thể bật ở khung dịch hoặc
-  trong cài đặt. Khi bật ở khung dịch, đoạn đang chọn cũng được gửi để dịch.
-  Sau khi bật, văn bản bôi đen trên các trang được phép cùng mã ngôn ngữ
-  được gửi đến translate.googleapis.com qua HTTPS. Google có thể nhận địa chỉ
-  IP của bạn. Tránh chọn nội dung nhạy cảm khi dùng chế độ này. Để tắt,
-  mở tiện ích và chọn Trên máy. Tiện ích không tự chuyển sang Google khi lỗi.
-• Chế độ Google Dịch dùng giao diện không chính thức, không yêu cầu nhập
-  khóa API. Dịch vụ có thể thay đổi, giới hạn hoặc từ chối yêu cầu.
-• Tiện ích dùng quyền truy cập trang HTTP/HTTPS để nhận vùng chọn và hiện
-  khung dịch. Tiện ích lưu cài đặt và tên miền bạn tắt trên máy. Không lưu
-  lịch sử dịch, không thu thập thống kê và không đọc bộ nhớ tạm.
-
-KHI KHÔNG THẤY KHUNG DỊCH
-
-• Kiểm tra công tắc chính, công tắc theo trang và quyền truy cập trang
-  của tiện ích. Tải lại trang sau khi cài hoặc cập nhật.
-• Hãy chọn văn bản thường có chữ cái, tối đa 4.000 ký tự. Tiện ích chủ động
-  bỏ qua ô nhập liệu, mật khẩu và vùng soạn thảo để tránh dịch nhầm.
-• Các trang nội bộ trình duyệt, cửa hàng tiện ích, ảnh, tệp trên máy
-  và trình đọc PDF tích hợp có thể không cho phép chạy tiện ích.
-• Nếu trình duyệt không có bộ dịch trên máy, chọn Bật Google Dịch trong
-  khung báo lỗi hoặc mở biểu tượng tiện ích → Google Dịch → Đồng ý và bật.
-  Khi Google giới hạn lượt dịch, thử lại sau hoặc dùng Trên máy.
+DỮ LIỆU VÀ KẾT NỐI
+• Trên máy là mặc định. Trình duyệt cần hỗ trợ API dịch và cặp ngôn ngữ.
+  Lần đầu có thể cần mạng để tải gói dịch. Sau khi tải, nếu chưa có bản
+  dịch, hãy thử bấm Dịch trang này hoặc chọn lại câu. Khả năng hỗ trợ
+  khác nhau giữa các phiên bản Chrome và Edge.
+• Nếu chế độ Trên máy chưa dùng được, chọn Google Dịch và xác nhận.
+  Web và PDF có lựa chọn riêng. Mỗi PDF mới bắt đầu ở chế độ Trên máy.
+  Tiện ích không tự ý chuyển dịch vụ khi lỗi. Google nhận phần chữ bạn
+  yêu cầu dịch và mã ngôn ngữ qua HTTPS. Khi dịch nhiều trang, nội dung
+  chữ trên toàn bộ khoảng đã chọn có thể được gửi. Không bật dịch trực
+  tuyến cho tài liệu cần giữ kín. Ảnh quét, mật khẩu và tệp PDF gốc được
+  xử lý trên máy. Chế độ trực tuyến dùng giao diện Google không chính thức
+  có thể bị giới hạn hoặc thay đổi. Tiện ích không yêu cầu khóa API.
+• Chỉ lưu tùy chọn và danh sách trang bạn tắt trong cài đặt trình duyệt.
+  Bộ nhớ đệm dùng lại tối đa 80 đoạn trong tab trong vòng 10 phút, không
+  ghi lịch sử dịch ra đĩa. Các trang đã dịch chỉ giữ trong phiên đọc PDF.
+• Quyền trang web dùng để nhận vùng chọn và hiện kết quả. Quyền activeTab
+  giúp nhận ra tab PDF khi bạn bấm biểu tượng. Khi yêu cầu mở liên kết PDF,
+  tiện ích tải tệp từ chính địa chỉ đó. Các thư viện và gói OCR đi kèm
+  trong thư mục lib. Xem lib/NOTICE.txt để biết nguồn và giấy phép.

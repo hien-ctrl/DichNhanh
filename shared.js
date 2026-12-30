@@ -12,7 +12,7 @@ globalThis.DichNhanh = (() => {
     ro: 'Romania', cs: 'Tiếng Séc', sk: 'Slovakia', sl: 'Slovenia',
     ta: 'Tamil', te: 'Telugu', tr: 'Thổ Nhĩ Kỳ', sv: 'Thụy Điển', uk: 'Ukraina'
   });
-  const defaults = Object.freeze({enabled:true, source:'auto', target:'vi', engine:'local', blocked:[]});
+  const defaults = Object.freeze({enabled:true, source:'auto', target:'vi', engine:'local', blocked:[], reverse:true, trigger:'auto', size:17, speed:0.95, delay:85});
   const limit = 4000;
   const isLang = code => typeof code === 'string' && Object.hasOwn(names, code);
   function normalize(code) {

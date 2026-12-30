@@ -1,23 +1,71 @@
 {
   "manifest_version": 3,
-  "version": "1.0.0",
-  "name": "Dịch Nhanh • Bôi đen để dịch",
-  "description": "Tự động dịch văn bản khi bôi đen trên trang web. Đổi ngôn ngữ, nghe cách đọc và sao chép ngay cạnh vùng chọn.",
+  "version": "1.1.0",
+  "name": "Dịch Nhanh • Web & PDF",
+  "description": "Dịch khi bôi đen trên web và trong PDF. Đọc song ngữ, nhận dạng bản scan Anh – Việt, dịch theo trang và xuất bản dịch.",
   "icons": {
-    "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png"
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
   },
   "action": {
     "default_popup": "popup.html",
     "default_title": "Dịch Nhanh",
-    "default_icon": {"16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png"}
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png"
+    }
   },
-  "permissions": ["storage"],
-  "host_permissions": ["https://translate.googleapis.com/*"],
-  "background": {"service_worker": "worker.js"},
-  "content_scripts": [{
-    "matches": ["https://*/*", "http://*/*"],
-    "js": ["shared.js", "local.js", "card.js", "selection.js"],
-    "run_at": "document_idle",
-    "all_frames": true
-  }]
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://translate.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": [
+        "shared.js",
+        "local.js",
+        "engine.js",
+        "card.js",
+        "selection.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; base-uri 'none'; worker-src 'self';"
+  },
+  "commands": {
+    "open-pdf": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "Mở trình đọc và dịch PDF"
+    },
+    "toggle-web": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "Bật hoặc tắt dịch trên web"
+    },
+    "translate-selection": {
+      "suggested_key": {
+        "default": "Alt+Shift+X"
+      },
+      "description": "Dịch đoạn đang chọn trên trang web"
+    }
+  }
 }
