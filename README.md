@@ -1,40 +1,59 @@
-# Dịch Nhanh
+# Dịch Nhanh 1.1.0 · Web & PDF
 
-**Đọc tài liệu tiếng nước ngoài mà vẫn giữ nguyên vị trí trên trang.** Bôi đen một từ hoặc một đoạn văn để xem bản dịch ngay cạnh vùng chọn. Bạn có thể đổi ngôn ngữ, nghe cách đọc bản gốc và sao chép kết quả trong cùng một khung.
+Bôi đen một từ hoặc một đoạn văn trên web để xem bản dịch ngay bên cạnh. Với PDF, mở tài liệu trong tab riêng để đọc bản gốc và bản dịch song song. Bạn có thể dịch từng đoạn, một trang hoặc nhiều trang, kể cả bản scan tiếng Anh và tiếng Việt.
 
-**[Tải Dịch Nhanh 1.0.0](https://github.com/hien-ctrl/DichNhanh/releases/download/v1.0.0/DichNhanh-1.0.0.zip)** · Chrome và Edge · 39 ngôn ngữ trong danh sách · Manifest V3
+**[Tải Dịch Nhanh 1.1.0 cho Chrome và Edge](https://github.com/hien-ctrl/DichNhanh/archive/e1f4d873d8d3a0e374d923e8a44d9360c32f197e.zip)** · [Hướng dẫn chi tiết](HUONG-DAN.txt) · [PDF mẫu](sample.pdf)
 
-## Cài đặt
+## Cài đặt và nâng cấp
 
-1. Tải và giải nén tệp ZIP. Giữ thư mục này ở một vị trí cố định.
-2. Mở `chrome://extensions` trên Chrome hoặc `edge://extensions` trên Edge. Bật **Chế độ dành cho nhà phát triển**.
-3. Chọn **Tải tiện ích đã giải nén** (Load unpacked) và mở thư mục chứa `manifest.json`.
-4. Tải lại trang đang đọc bằng **Ctrl + R**. Ghim biểu tượng Dịch Nhanh nếu bạn thường xuyên đổi ngôn ngữ.
+1. Tải ZIP, giải nén và giữ thư mục ở vị trí cố định. Nếu đã dùng 1.0.0, tắt bản cũ để tránh hai khung dịch cùng xuất hiện.
+2. Mở `chrome://extensions` hoặc `edge://extensions` và bật **Chế độ dành cho nhà phát triển**.
+3. Chọn **Tải tiện ích đã giải nén** (Load unpacked), rồi chọn thư mục chứa `manifest.json`. Nếu thư mục vừa giải nén chỉ chứa một thư mục con, hãy mở thư mục con đó.
+4. Ghim Dịch Nhanh lên thanh công cụ và tải lại các trang đang đọc bằng **Ctrl + R**.
 
-## Dịch thử
+## Đọc và dịch PDF
 
-Mở một bài viết tiếng Anh, bôi đen cụm *renewable energy* rồi thả chuột. Tiện ích mặc định tự nhận diện ngôn ngữ nguồn và dịch sang tiếng Việt. Với cụm quá ngắn, hãy chọn **Tiếng Anh** ở mục **Dịch từ** để tránh nhầm ngôn ngữ.
+Bấm biểu tượng tiện ích → **Mở và dịch PDF**. Kéo thả tệp vào tab mới, bấm **Chọn tệp PDF** hoặc chọn **Thử với tài liệu mẫu**. Nếu đang xem một liên kết HTTPS trực tiếp đến tệp PDF, bạn cũng có thể thấy nút **Mở PDF từ tab hiện tại**.
 
 | Bạn muốn | Cách thực hiện |
 | --- | --- |
-| Đổi hướng dịch cho đoạn đang chọn | Đổi ngôn ngữ ở đầu khung dịch. |
-| Đổi mặc định cho những lần sau | Mở biểu tượng tiện ích và đặt **Dịch từ** cùng **Dịch sang**. |
-| Nghe hoặc lấy kết quả | Bấm **Nghe** để nghe văn bản gốc bằng giọng có sẵn trên máy, hoặc **Sao chép** để lấy bản dịch. |
-| Chỉ chọn văn bản | Giữ **Alt** khi bôi đen. |
-| Đóng khung hoặc tắt trên một website | Nhấn **Esc**, bấm ra ngoài hoặc tắt **Dịch trên trang này** trong tiện ích. |
+| Tra một câu | Bôi đen câu ở trang gốc. Bản dịch hiện ở cột bên phải. |
+| Dịch cả tài liệu | Chọn **Nhiều trang → Chọn tất cả → Bắt đầu**. Bạn có thể nhập khoảng trang và dừng giữa chừng. |
+| Đọc bản scan | Chọn **Quét chữ**. Đợi nhận dạng xong rồi bôi đen trên ảnh. Mở **Văn bản gốc** để sửa lỗi trước khi dịch. |
+| Lưu kết quả | Chọn **Xuất bản dịch**, sau đó tải TXT hoặc chọn **In / Lưu PDF**. Có thể giữ cả văn bản gốc. |
 
-## Chọn cách dịch
+**Hãy xuất kết quả trước khi đóng tab, tải lại hoặc mở tệp khác.** Bản xuất giữ văn bản theo thứ tự trang. Hình ảnh, bảng và bố cục phức tạp có thể khác bản gốc. Với bản scan, hãy kiểm tra lại tên riêng, dấu tiếng Việt, số và công thức.
 
-**Trên máy** là mặc định. Trình duyệt xử lý văn bản trên thiết bị và có thể tải gói ngôn ngữ ở lần đầu. Khả năng dịch tùy thuộc phiên bản trình duyệt, trang web và cặp ngôn ngữ.
+## Dịch trên web
 
-**Google Dịch** là tùy chọn trực tuyến. Chọn **Google Dịch → Đồng ý và bật** nếu muốn dùng. Khi bật, các đoạn được chọn trên trang cho phép cùng mã ngôn ngữ sẽ được gửi đến `translate.googleapis.com`. Tích hợp này dùng giao diện không chính thức, có thể gặp giới hạn lượt dịch hoặc thay đổi từ phía dịch vụ. Để dừng gửi dữ liệu, chọn lại **Trên máy**.
+- Khi chọn **Tự nhận diện** và đích là tiếng Việt, tiện ích dịch sang tiếng Việt. Nếu văn bản gốc đã là tiếng Việt, tùy chọn **Tự đảo chiều Anh ↔ Việt** sẽ dịch sang tiếng Anh. Có thể tắt tùy chọn này hoặc chỉ định một cặp ngôn ngữ.
+- Kéo dấu **⠿** để di chuyển và ghim khung dịch. Bấm **Nghe** để nghe bản gốc bằng giọng cục bộ nếu máy có hỗ trợ, hoặc **Sao chép** để lấy bản dịch.
+- Mở **Tùy chỉnh và phím tắt** để chọn dịch tự động hoặc chỉ khi nhấn phím, điều chỉnh độ trễ, cỡ chữ và tốc độ đọc. Bạn cũng có thể tắt dịch theo từng trang.
 
-Tiện ích không tự chuyển sang dịch trực tuyến nếu bộ dịch trên máy gặp lỗi. Cài đặt và danh sách tên miền bị tắt được lưu cục bộ. Tiện ích không lưu lịch sử dịch.
+| Phím mặc định | Tác dụng |
+| --- | --- |
+| Alt + Shift + P | Mở trình đọc PDF |
+| Alt + Shift + D | Bật hoặc tắt dịch trên web |
+| Alt + Shift + X | Dịch đoạn đang chọn trên web khi tiện ích đang bật |
+| Giữ Alt khi bôi đen | Bỏ qua một lần |
+| Esc | Đóng khung dịch hoặc dừng tác vụ PDF |
+| Page Up / Page Down | Chuyển trang trong trình đọc PDF |
 
-## Khi khung dịch không xuất hiện
+Nếu phím bị trùng, bạn có thể gán lại ở `chrome://extensions/shortcuts` hoặc `edge://extensions/shortcuts`.
 
-- Kiểm tra công tắc chính, quyền truy cập website và công tắc theo trang.
-- Chọn văn bản thường có chữ cái, tối đa 4.000 ký tự. Ảnh, ô mật khẩu và vùng soạn thảo không thuộc phạm vi dịch.
-- Thử trên trang HTTPS thông thường. Trang nội bộ, cửa hàng tiện ích và trình đọc PDF tích hợp có thể hạn chế tiện ích.
+## Cách dịch và quyền riêng tư
 
-Xem thêm [hướng dẫn dạng văn bản](HUONG-DAN.txt). Mã nguồn có thể nạp trực tiếp từ thư mục gốc.
+**Trên máy** là mặc định. Trình duyệt có thể cần tải gói ngôn ngữ lần đầu. Danh sách có 39 ngôn ngữ, khả năng dịch tùy trình duyệt và cặp ngôn ngữ. Bộ nhận dạng chữ trên ảnh (OCR) cho tiếng Anh và tiếng Việt đi kèm tiện ích và chạy trên máy.
+
+**Google Dịch** chỉ được bật khi bạn đồng ý. Google sẽ nhận văn bản bạn chọn hoặc yêu cầu dịch và mã ngôn ngữ. Khi dịch nhiều trang, phần chữ của cả khoảng trang đã chọn có thể được gửi đi. Tệp PDF gốc, ảnh quét và mật khẩu mở tệp được xử lý trên máy. Mỗi PDF mới bắt đầu ở chế độ **Trên máy**, độc lập với tùy chọn dịch web. Tiện ích dùng giao diện Google không chính thức nên có thể gặp giới hạn lượt dịch.
+
+Tiện ích lưu tùy chọn và tên miền bị tắt trên máy. Các đoạn dịch gần đây được giữ tạm trong bộ nhớ để tra lại nhanh hơn. Tiện ích không ghi lịch sử dịch ra đĩa.
+
+## Khi không thấy bản dịch
+
+- Kiểm tra công tắc chính, quyền truy cập website, chế độ dùng phím tắt và công tắc của trang đang mở.
+- Trên web, hãy chọn tối đa 4.000 ký tự có chữ cái. Tiện ích bỏ qua mật khẩu và vùng soạn thảo.
+- Với PDF, dùng **Mở và dịch PDF** trong tiện ích. Nếu tài liệu trực tuyến yêu cầu đăng nhập, hãy tải PDF về máy rồi mở lại trong Dịch Nhanh.
+- Nếu bộ dịch trên máy chưa hỗ trợ cặp ngôn ngữ, hãy chọn cặp khác hoặc cân nhắc Google Dịch cho nội dung có thể chia sẻ.
+
+Mã nguồn có thể nạp trực tiếp từ thư mục gốc. Xem [thư viện và giấy phép](lib/NOTICE.txt).
