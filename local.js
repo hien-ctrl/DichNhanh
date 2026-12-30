@@ -10,7 +10,7 @@
     if (/\p{Script=Hangul}/u.test(text)) return 'ko';
     if (/\p{Script=Han}/u.test(text)) return ['ja','zh-Hant'].includes(hint) ? hint : 'zh';
     if (/\p{Script=Thai}/u.test(text)) return 'th';
-    if (/[ăơưạ-ỹ]/iu.test(text)) return 'vi';
+    if (/[ăơưđạ-ỹ]/iu.test(text.normalize('NFC')) || /(?:^|\s)(tôi|xin chào|không|học|và|của|đây|bạn|đang|này|tiếng)(?=$|[\s,.!?])/iu.test(text)) return 'vi';
     if (/[іїєґ]/iu.test(text)) return 'uk';
     if (/\p{Script=Cyrillic}/u.test(text)) return ['bg','uk'].includes(hint) ? hint : 'ru';
     if (/\p{Script=Arabic}/u.test(text)) return 'ar';
@@ -61,7 +61,7 @@
       }
     });
     if (signal.aborted) { model.destroy(); signal.throwIfAborted(); }
-    if (models.size >= 2) {
+    if (models.size >= 3) {
       const oldest = models.keys().next().value;
       models.get(oldest).destroy();
       models.delete(oldest);
@@ -69,6 +69,7 @@
     models.set(key, model);
     return model;
   }
+  D.detect = detect;
   D.local = async ({text, source, target, hint}, signal, status) => {
     if (typeof globalThis.Translator?.create !== 'function') return {error:unsupported};
     let detected = source;
@@ -85,6 +86,7 @@
     } catch (e) {
       signal.throwIfAborted();
       const name = e.name;
+      if (name==='InvalidStateError') models.delete(detected + ':' + target);
       const error = e.message === 'pair' || name === 'NotSupportedError' ?
         'Máy chưa hỗ trợ cặp ngôn ngữ này. Hãy chọn lại ngôn ngữ hoặc đổi cách dịch.' :
         name === 'NotAllowedError' || name === 'SecurityError' ?

@@ -9,12 +9,12 @@
       --accent:#344fcd; --wash:#eef2ff; --muted:#76839b;
       color:var(--ink); background:var(--paper); border-radius:15px; border:1px solid var(--line);
       box-shadow:0 10px 36px #17285126,0 2px 6px #1728510d;
-      font:14px/1.5 "Segoe UI",system-ui,sans-serif; width:min(364px, calc(100vw - 20px));
+      font:14px/1.5 "Segoe UI",system-ui,sans-serif; width:min(396px, calc(100vw - 20px));
       max-height:calc(100vh - 20px); overflow:auto; overscroll-behavior:contain; color-scheme:light;
       direction:ltr; white-space:normal; word-break:normal; text-transform:none;
     }
     header,footer,.row,button,.actions {display:flex;align-items:center;gap:6px}
-    header {padding:9px 9px 9px 12px; border-bottom:1px solid var(--line)}
+    header {padding:8px;gap:3px; border-bottom:1px solid var(--line)}
     select, button {background:transparent;color:inherit;border:0;cursor:pointer;padding:5px 7px;
       border-radius:8px;font-size:12px;font-weight:600;min-width:0;margin:0;line-height:1.5}
     select {flex:1;width:0; color:var(--text);padding:5px 1px;text-overflow:ellipsis}
@@ -28,6 +28,9 @@
       stroke-linecap:round;stroke-linejoin:round;color:inherit}
     header>svg {color:var(--muted);width:14px}
     section {padding:14px 16px; max-height:min(290px,50vh); overflow:auto; overscroll-behavior:contain}
+    .grip {cursor:grab; touch-action:none; user-select:none; padding:0 4px; color:var(--muted); font-size:17px}
+    .grip:active {cursor:grabbing}
+    .pin[aria-pressed=true] {color:var(--accent);background:var(--wash)}
     .result {font-size:17px; font-weight:500; line-height:1.49;white-space:pre-wrap;
       overflow-wrap:anywhere;text-align:start; user-select:text; cursor:text}
     .note,.status,.details {font-size:12.5px;color:var(--text);line-height:1.55}
@@ -52,6 +55,7 @@
     }
   `;
   const icons = {
+    pin:'M8 4h8m-7 0v6l-4 5h14l-4-5V4m-3 11v6',
     arrow:'M4 12h16m-6-6 6 6-6 6', close:'M6 6l12 12M18 6 6 18',
     copy:'M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2M4 16q-1 0-1-2V5q0-2 2-2h9q2 0 2 2',
     sound:'M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14',
@@ -106,6 +110,9 @@
     box.setAttribute('aria-label','Dịch Nhanh');
     box.setAttribute('role','region');
     const head = create('header',box);
+    let pinned=false,manual=null,drag=null;
+    const grip=create('span',head,'grip','⠿');
+    grip.title='Kéo để di chuyển và ghim';
     const source = create('select',head);
     source.setAttribute('aria-label','Ngôn ngữ gốc');
     source.title='Đổi ngôn ngữ gốc cho đoạn này';
@@ -118,6 +125,24 @@
     for (const [name,select] of Object.entries({source,target})) {
       select.addEventListener('change',()=>hooks.change(name,select.value));
     }
+    function toggle(value) {
+      pinned=value;
+      pin.setAttribute('aria-pressed',String(value));
+      pin.title=value?'Bỏ ghim':'Ghim bản dịch khi cuộn';
+    }
+    const pin=btn(head,'pin','','Ghim bản dịch khi cuộn',()=>toggle(!pinned),'pin');
+    toggle(false);
+    grip.addEventListener('pointerdown',e=>{
+      if(e.button!==0)return;
+      const r=box.getBoundingClientRect();
+      drag=[e.clientX-r.left,e.clientY-r.top];
+      grip.setPointerCapture(e.pointerId);
+    });
+    grip.addEventListener('pointermove',e=>{
+      if(!drag)return;
+      manual=[e.clientX-drag[0],e.clientY-drag[1]];toggle(true);place();
+    });
+    grip.addEventListener('lostpointercapture',()=>{drag=null});
     btn(head,'close','','Đóng (Esc)',hooks.close);
     const main = create('section',box);
     main.setAttribute('aria-live','polite');
@@ -161,6 +186,7 @@
         if (anchor.right + width + gap*2 < vw) x = anchor.right + gap;
         else if (anchor.left >= width+gap*2) x = anchor.left-width-gap;
       }
+      if(manual) [x,y]=manual;
       x = Math.max(gap, Math.min(x,vw-width-gap));
       y = Math.max(gap, Math.min(y,vh-height-gap));
       force('top',Math.round(y)+'px');
@@ -169,7 +195,9 @@
     function inform(text) {
       note.textContent=text; note.hidden=!text; place();
     }
+    function resize(size){result.style.fontSize=(Number(size)||17)+'px';}
     function start(cfg) {
+      resize(cfg.size);
       const local = cfg.engine === 'local';
       source.options[0].textContent='Tự nhận diện';
       source.title='Đổi ngôn ngữ gốc cho đoạn này';
@@ -188,6 +216,7 @@
       place();
     }
     function finish(data,cfg) {
+      target.value=cfg.target;
       const name = D.names[data.detected];
       if (name && cfg.source === 'auto') {
         const detected = name.replace(/^Tiếng /u, '');
@@ -219,7 +248,7 @@
     const observer = new ResizeObserver(place);
     observer.observe(box);
     return {
-      host, place, start, finish, inform,
+      host, place, start, finish, inform, resize, pinned:()=>pinned,
       loading(text) { status.textContent=text; },
       remove() { observer.disconnect(); clearTimeout(timer); host.remove(); }
     };

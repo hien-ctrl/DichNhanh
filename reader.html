@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dịch Nhanh · Đọc PDF</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="reader.css">
+<script src="shared.js" defer></script><script src="local.js" defer></script><script src="google.js" defer></script><script src="engine.js" defer></script>
+<script type="module" src="reader.mjs"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><img src="icons/48.png" width="33" height="33" alt="">Dịch Nhanh <b>PDF</b></div>
+  <span class="filename" id="filename"></span>
+  <div class="tools">
+    <button id="save" disabled hidden><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Xuất bản dịch</button>
+    <button id="open"><svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3zm0 5h18"/></svg>Mở PDF</button>
+    <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+  </div>
+</header>
+<main id="home">
+  <section id="drop">
+    <svg class="paper" viewBox="0 0 128 105" aria-hidden="true">
+      <g transform="rotate(-12 50 55)"><rect x="19" y="16" width="67" height="81" rx="9" fill="#cad5fc"/><rect x="25" y="15" width="66" height="78" rx="7" fill="#e2e9ff"/></g>
+      <rect x="43" y="6" width="65" height="83" rx="9" fill="white" stroke="#a4b5f4" stroke-width="2"/>
+      <path stroke="#b5c2ee" stroke-width="4" stroke-linecap="round" d="M55 23h26m-26 11h41M55 46h41M55 57h17"/>
+      <rect x="68" y="62" width="53" height="29" rx="7" fill="#3856d8"/><text x="94" y="82" fill="white" font-size="16" font-weight="700" text-anchor="middle">PDF</text>
+    </svg>
+    <h1>Đọc và dịch PDF</h1>
+    <p>Thả tài liệu vào đây hoặc chọn tệp trên máy.</p>
+    <button class="primary" id="choose">Chọn tệp PDF</button>
+    <button class="link" id="sample">Thử với tài liệu mẫu</button>
+    <div class="tips">
+      <div><b>01</b> Bôi đen để dịch</div><div><b>02</b> Đối chiếu từng trang</div><div><b>03</b> Quét bản scan Anh – Việt</div>
+    </div>
+  </section>
+  <p class="quiet">Tệp được mở ngay trên máy. Bạn có thể chọn dịch trực tuyến cho phần chữ cần dịch.</p>
+</main>
+<main id="workspace" hidden>
+  <section id="left">
+    <nav>
+      <div class="group">
+        <button id="prev" title="Trang trước (Page Up)" aria-label="Trang trước">‹</button>
+        <input id="page" inputmode="numeric" aria-label="Số trang" value="1"><span id="count"></span>
+        <button id="next" title="Trang sau (Page Down)" aria-label="Trang sau">›</button>
+      </div>
+      <div class="group">
+        <button id="minus" aria-label="Thu nhỏ">−</button>
+        <button id="fit" title="Vừa chiều rộng">Vừa trang</button>
+        <button id="plus" aria-label="Phóng to">+</button>
+        <button id="rotate" title="Xoay 90 độ" aria-label="Xoay 90 độ"><svg viewBox="0 0 24 24"><path d="M21 10a9 9 0 1 0-2 8M21 4v6h-6"/></svg></button>
+      </div>
+      <button id="ocr" title="Nhận dạng lại tiếng Anh và tiếng Việt trên trang hiện tại"><svg viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M7 9h10m-10 4h10m-10 4h6"/></svg>Quét chữ</button>
+    </nav>
+    <div id="viewport" tabindex="0" aria-label="Trang gốc">
+      <div id="sheet"></div>
+    </div>
+    <footer><span id="pageState" role="status"></span><span id="hint">Bôi đen để dịch · Alt để bỏ qua</span></footer>
+  </section>
+  <aside>
+    <section class="settings">
+      <div class="subrow"><h2>Bản dịch</h2>
+        <select id="engine" aria-label="Cách dịch PDF"><option value="local">Trên máy</option><option value="google">Google Dịch</option></select>
+      </div>
+      <div class="pair"><select id="source" aria-label="Dịch từ"></select><button id="swap" title="Đảo chiều dịch" aria-label="Đảo chiều dịch">⇄</button><select id="target" aria-label="Dịch sang"></select></div>
+      <label id="reverseRow"><input type="checkbox" id="reverse">Tự đảo chiều Anh ↔ Việt</label>
+      <p id="private" class="quiet"></p>
+      <div class="translateRow"><button id="whole" class="primary">Dịch trang này</button><button id="range">Nhiều trang</button></div>
+    </section>
+    <div class="task" hidden id="task"><div><span id="status" role="status"></span><progress id="progress" max="100" value="0"></progress></div><button id="stop">Dừng</button></div>
+    <div id="bodyText">
+      <div id="feedback" hidden role="alert"></div>
+      <div class="subrow"><h3 id="title">Đoạn đã chọn</h3><button class="link" id="copy" disabled>Sao chép</button></div>
+      <div id="output" dir="auto" aria-live="polite"></div>
+      <div id="placeholder">Bôi đen một từ hoặc một đoạn trên trang gốc. Bạn cũng có thể dịch cả trang và xem lại kết quả khi quay lại trang đó.</div>
+      <details id="edit"><summary>Văn bản gốc</summary>
+        <textarea id="original" spellcheck="false" rows="6" dir="auto" aria-label="Chỉnh văn bản cần dịch"></textarea>
+        <div class="subrow"><span id="length"></span><button id="retry">Dịch đoạn này</button></div>
+      </details>
+    </div>
+    <div class="bottom"><span id="saved">Chưa dịch trang nào</span><div><button id="smaller" aria-label="Giảm cỡ chữ">A−</button><button id="bigger" aria-label="Tăng cỡ chữ">A+</button></div></div>
+  </aside>
+</main>
+<dialog id="batch">
+  <h2>Dịch nhiều trang</h2>
+  <p id="batchHint"></p>
+  <div class="bounds"><label>Từ trang<input id="from" type="number" min="1"></label><label>Đến trang<input id="to" type="number" min="1"></label></div>
+  <label class="check"><input type="checkbox" id="scanBatch" checked>Tự quét trang không có chữ (Anh, Việt)</label>
+  <p class="quiet" id="batchWarn"></p>
+  <div class="buttons"><button class="link" id="all">Chọn tất cả</button><button data-cancel>Hủy</button><button class="primary" id="begin">Bắt đầu</button></div>
+</dialog>
+<dialog id="saveDialog">
+  <h2>Xuất bản dịch</h2><p id="saveText"></p>
+  <label class="check"><input type="checkbox" id="both" checked>Gồm cả văn bản gốc</label>
+  <div class="buttons"><button data-cancel>Đóng</button><button id="txt">Tải TXT</button><button id="print" class="primary">In / Lưu PDF</button></div>
+</dialog>
+<dialog id="consent"><h2>Dùng Google Dịch cho PDF?</h2>
+  <p>Những đoạn bạn bôi đen và nội dung các trang bạn yêu cầu dịch sẽ được gửi đến Google. Tệp gốc và hình ảnh được xử lý trên máy.</p><p>Tùy chọn này chỉ áp dụng cho tài liệu đang mở.</p>
+  <div class="buttons"><button data-cancel>Hủy</button><button id="online" class="primary">Đồng ý</button></div>
+</dialog>
+<dialog id="password"><h2>Tài liệu có mật khẩu</h2>
+  <form id="passwordForm"><p id="pwNote">Nhập mật khẩu để đọc tệp này.</p><input id="pw" type="password" autocomplete="off" aria-label="Mật khẩu tài liệu" required>
+    <div class="buttons"><button data-cancel type="button">Hủy</button><button class="primary">Mở tài liệu</button></div></form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<div id="printArea"></div>
+</body></html>

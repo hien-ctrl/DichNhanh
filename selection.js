@@ -7,7 +7,7 @@
     if (chain?.length) site = new URL(chain[chain.length-1]).hostname || site;
   } catch { /* An opaque top-level site has no hostname. */ }
 
-  let settings, active = null, sequence = 0, timer = 0, pointer = null;
+  let settings, active = null, timer = 0, pointer = null;
   let utterance = null;
   const ready = chrome.storage.local.get(D.defaults).then(s=>{ settings=s; }).catch(()=>{});
   const enabled = () => settings?.enabled && !settings.blocked.includes(site) &&
@@ -15,10 +15,6 @@
   function stopJob(item) {
     if (!item) return;
     item.controller?.abort();
-    if (item.pending && chrome.runtime?.id) {
-      chrome.runtime.sendMessage({op:'cancel',id:item.pending}).catch(()=>{});
-    }
-    item.pending=null;
   }
   function close() {
     clearTimeout(timer);
@@ -34,11 +30,10 @@
   async function run(item) {
     if (active !== item || !enabled()) return;
     stopJob(item);
-    const id = ++sequence;
     const controller = new AbortController();
     const {signal} = controller;
     item.controller = controller;
-    const cfg = {...item.lang,engine:settings.engine};
+    const cfg = {...item.lang,engine:settings.engine,reverse:!item.manual && settings.reverse,size:settings.size};
     const payload = {...cfg,text:item.text,hint:item.hint};
     item.ui.start(cfg);
     if (item.text.length > D.limit) {
@@ -46,19 +41,11 @@
       return;
     }
     try {
-      let data;
-      if (cfg.engine === 'google') {
-        item.pending=id;
-        data=await chrome.runtime.sendMessage({
-          op:'translate', id, text:item.text, source:cfg.source, target:cfg.target
-        });
-      } else {
-        data=await D.local(payload,signal,text=>{ if (!signal.aborted) item.ui.loading(text); });
-      }
-      if (signal.aborted || active !== item) return;
-      item.pending=null;
-      item.detected = cfg.source === 'auto' ? data.detected : cfg.source;
-      item.ui.finish(data,cfg);
+      const data=await D.translate(payload,signal,text=>{ if(!signal.aborted) item.ui.loading(text); });
+      if(signal.aborted || active!==item) return;
+      item.detected=data.detected;
+      item.effective=data.target||cfg.target;
+      item.ui.finish(data,{...cfg,target:item.effective});
     } catch {
       if (!signal.aborted && active === item) {
         item.ui.finish({error:'Dịch Nhanh chưa phản hồi. Thử tải lại trang rồi bôi đen lần nữa.'},cfg);
@@ -83,7 +70,7 @@
     }
     const phrase = new SpeechSynthesisUtterance(item.text);
     utterance=phrase;
-    phrase.lang=voice.lang; phrase.voice=voice; phrase.rate=0.95;
+    phrase.lang=voice.lang; phrase.voice=voice; phrase.rate=Number(settings.speed)||0.95;
     phrase.onend=phrase.onerror=evt=>{
       if (utterance!==phrase) return;
       utterance=null;
@@ -138,7 +125,8 @@
     item.ui=D.card(selected.anchor,{
       close, retry:()=>run(item), speak:()=>speak(item),
       change:(field,value)=>{
-        item.lang=D.changePair(item.lang,field,value);
+        item.manual=true;
+        item.lang=D.changePair({...item.lang,target:item.effective||item.lang.target},field,value);
         run(item);
       },
       switchEngine:()=>{
@@ -155,26 +143,26 @@
     if ('speechSynthesis' in window) speechSynthesis.getVoices();
     run(item);
   }
-  const schedule = delay => {
+  const schedule = (delay,explicit=false) => {
     clearTimeout(timer);
     // Pin the user's selection before waiting, so later script changes cannot replace it.
-    if (settings && !enabled()) return;
+    if (settings && (!enabled() || (!explicit && settings.trigger==='manual'))) return;
     const sel=window.getSelection();
     if (!sel?.rangeCount || sel.isCollapsed) return;
     const expected=sel.toString().trim();
-    if (expected) timer = setTimeout(()=>show(expected),delay);
+    if (expected) timer = setTimeout(async()=>{await ready;if (explicit||settings?.trigger!=='manual') show(expected);},delay);
   };
   window.addEventListener('pointerdown',e=>{
     if (!e.isTrusted || !e.isPrimary || inCard(e)) return;
     pointer=null;
-    close();
+    if (!active?.ui.pinned()) close();
     if (e.button!==0 || editable(e.composedPath()[0]) || e.altKey) return;
     pointer=e.pointerId;
   },true);
   window.addEventListener('pointerup',e=>{
     if (!e.isTrusted || e.pointerId!==pointer || inCard(e)) return;
     pointer=null;
-    if (e.button===0 && !editable(e.composedPath()[0]) && !e.altKey) schedule(e.pointerType==='touch'?250:120);
+    if (e.button===0 && !editable(e.composedPath()[0]) && !e.altKey) schedule(e.pointerType==='touch'?250:(settings?.delay??85));
   },true);
   window.addEventListener('pointercancel',()=>{pointer=null;},true);
   const selects = e => e.shiftKey && /^(ArrowLeft|ArrowRight|ArrowUp|ArrowDown|Home|End|PageUp|PageDown)$/.test(e.key)
@@ -190,7 +178,7 @@
     if (e.isTrusted && selects(e) && !inCard(e) && !editable(e.composedPath()[0])) schedule(145);
   },true);
   window.addEventListener('scroll',e=>{
-    if (active && !inCard(e)) close();
+    if (active && !active.ui.pinned() && !inCard(e)) close();
   },{passive:true,capture:true});
   window.addEventListener('resize',()=>active?.ui.place(),{passive:true});
   window.addEventListener('pagehide',close,true);
@@ -199,7 +187,7 @@
     for (const [key,change] of Object.entries(changes)) {
       if (Object.hasOwn(D.defaults,key)) settings[key]=change.newValue??D.defaults[key];
     }
-    if (!enabled() || document.hidden) {close(); return;}
+    if (!enabled() || document.hidden) {close(); D.flush();return;}
     if (!active) return;
     // A switch in another tab must never send text previously selected in this one.
     if (changes.engine && settings.engine === 'google' && !active.requestedOnline) {
@@ -207,10 +195,16 @@
       return;
     }
     active.requestedOnline=false;
-    if (changes.source || changes.target) active.lang={source:settings.source,target:settings.target};
-    if (changes.engine || changes.source || changes.target) run(active);
+    if (changes.source || changes.target || changes.reverse) {
+      active.lang={source:settings.source,target:settings.target};active.manual=false;
+    }
+    if (changes.size) active.ui.resize(settings.size);
+    if (changes.engine || changes.source || changes.target || changes.reverse) run(active);
   });
   chrome.runtime.onMessage.addListener((msg,sender,reply)=>{
+    if (msg?.op==='selected' && sender.id===chrome.runtime.id && document.hasFocus()) {
+      schedule(0,true); reply({ok:true}); return;
+    }
     if (msg?.op==='site' && sender.id===chrome.runtime.id) reply({site});
   });
 })();

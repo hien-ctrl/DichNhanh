@@ -18,6 +18,8 @@
     </label>
   </header>
   <main>
+    <button id="pdf" class="pdfOpen"><svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H5V3zM14 3v6h5M9 13h6M9 17h4"/></svg>Mở và dịch PDF <span>Alt ⇧ P</span></button>
+    <button id="current" hidden>Mở PDF từ tab hiện tại</button>
     <section>
       <div class="pair">
         <label for="source">Dịch từ</label>
@@ -28,9 +30,12 @@
         </button>
         <select id="target" aria-label="Dịch sang"></select>
       </div>
+      <label class="auto" id="reverseRow">Tự đảo chiều Anh ↔ Việt
+        <span class="toggle small"><input type="checkbox" id="reverse" role="switch"><span></span></span>
+      </label>
     </section>
     <section>
-      <h2>Cách dịch</h2>
+      <h2>Cách dịch trên web</h2>
       <div id="engines" role="group" aria-label="Cách dịch">
         <button data-engine="local" type="button" aria-pressed="false">
           <svg viewBox="0 0 24 24"><path d="M5 4h14v12H5zM2 20h20"/></svg>Trên máy
@@ -52,11 +57,19 @@
         <span></span>
       </span>
     </label>
+    <details>
+      <summary>Tùy chỉnh và phím tắt</summary>
+      <label>Hiện bản dịch<select id="trigger"><option value="auto">Khi bôi đen</option><option value="manual">Chỉ dùng phím tắt</option></select></label>
+      <label>Độ trễ<select id="delay"><option value="0">Ngay lập tức</option><option value="85">Nhanh · 85 ms</option><option value="300">Chậm · 300 ms</option></select></label>
+      <label>Cỡ chữ<select id="size"><option value="14">Nhỏ</option><option value="17">Vừa</option><option value="21">Lớn</option><option value="26">Rất lớn</option></select></label>
+      <label>Tốc độ đọc<select id="speed"><option value="0.7">Chậm</option><option value="0.95">Bình thường</option><option value="1.25">Nhanh</option></select></label>
+      <p id="keys"></p>
+    </details>
     <p id="notice" role="alert" hidden></p>
   </main>
   <footer>
     <svg viewBox="0 0 24 24"><path d="M5 3l15 10-7 1-4 7z"/></svg>
-    <div>Bôi đen để dịch. Giữ <kbd>Alt</kbd> khi chọn để bỏ qua. Nhấn <kbd>Esc</kbd> để đóng bản dịch.</div>
+    <div>Giữ <kbd>Alt</kbd> để bỏ qua. Kéo dấu ⠿ để ghim. Nhấn <kbd>Esc</kbd> để đóng.</div>
   </footer>
 </body>
 </html>

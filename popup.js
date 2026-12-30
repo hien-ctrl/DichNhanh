@@ -12,8 +12,11 @@
     const on=cfg.enabled && allowed;
     get('enabled').checked=cfg.enabled;
     get('enabled').disabled=false;
-    state.textContent=!cfg.enabled?'Đã tạm dừng':allowed?'Tự dịch khi bôi đen':'Đã tắt trên trang này';
+    state.textContent=!cfg.enabled?'Đã tạm dừng':allowed?(cfg.trigger==='manual'?'Dịch bằng phím tắt':'Tự dịch khi bôi đen'):'Đã tắt trên trang này';
     state.classList.toggle('paused',!on);
+    get('reverseRow').hidden=cfg.source!=='auto'||!['vi','en'].includes(cfg.target);
+    get('reverse').checked=cfg.reverse;
+    for (const k of ['trigger','size','delay','speed']) get(k).value=String(cfg[k]);
     source.value=cfg.source; target.value=cfg.target;
     get('swap').title=cfg.source==='auto'?'Đảo với '+D.names[cfg.target==='vi'?'en':'vi']:'Đảo chiều dịch';
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.engine===cfg.engine)));
@@ -36,6 +39,15 @@
     } catch { notice('Không lưu được cài đặt. Hãy mở lại tiện ích.'); }
     render();
   }
+  get('pdf').onclick=()=>chrome.tabs.create({url:chrome.runtime.getURL('reader.html')});
+  for(const k of ['trigger','size','delay','speed','reverse']){
+    get(k).onchange=e=>save({[k]:k==='reverse'?e.target.checked:k==='trigger'?e.target.value:Number(e.target.value)});
+  }
+  chrome.commands.getAll().then(items=>{
+    const key=name=>items.find(it=>it.name===name)?.shortcut||'chưa gán';
+    get('keys').textContent='Dịch vùng chọn · '+key('translate-selection')+'\nBật/tắt web · '+key('toggle-web')+'\nMở PDF · '+key('open-pdf')+'\nĐổi phím trong mục Phím tắt của trình duyệt.';
+    get('pdf').querySelector('span').textContent=key('open-pdf');
+  });
   for (const el of [source,target]) {
     el.addEventListener('change',()=>save(D.changePair(cfg,el.id,el.value)));
   }
@@ -65,10 +77,16 @@
   render();
   try {
     const [tab]=await chrome.tabs.query({active:true,currentWindow:true});
+    if(tab?.url?.startsWith(chrome.runtime.getURL('reader.html')))return;
+    if(tab?.url?.startsWith('https://') && /\.pdf(?:[?#]|$)/i.test(tab.url)){
+      get('current').hidden=false;
+      get('current').onclick=()=>chrome.tabs.create({url:chrome.runtime.getURL('reader.html')+'#tab='+tab.id});
+      return;
+    }
     const answer=await chrome.tabs.sendMessage(tab.id,{op:'site'},{frameId:0});
     hostname=answer.site;
     render();
   } catch {
-    notice('Hãy tải lại trang web sau khi cài. Trang nội bộ của trình duyệt và một số trình đọc PDF không hỗ trợ tiện ích.');
+    notice('Với tệp PDF, chọn Mở và dịch PDF ở trên. Trên web, hãy tải lại trang sau khi cài.');
   }
 })();
